@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#07111f">
+    <title>PHVision</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="welcomeScreen" class="welcome-screen" aria-labelledby="appTitle">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span>
+        </div>
+        <p class="eyebrow">Mobile pH colour detection</p>
+        <h1 id="appTitle">PHVision</h1>
+        <p class="welcome-copy">
+          Capture a pH strip, keep the target colour under the crosshair, and estimate the closest pH from its RGB value.
+        </p>
+        <button id="startButton" class="primary-button" type="button">Start Camera</button>
+        <p id="welcomeHint" class="small-note" role="status" aria-live="polite">Made For KaushalVikas Project By:Likit and Swastik</p>
+      </section>
+
+      <section id="cameraScreen" class="camera-screen is-hidden" aria-label="Camera workspace">
+        <video id="cameraPreview" class="camera-preview" playsinline autoplay muted></video>
+        <canvas id="captureCanvas" class="capture-canvas is-hidden"></canvas>
+
+        <div class="crosshair" aria-hidden="true">
+          <span class="crosshair-line horizontal"></span>
+          <span class="crosshair-line vertical"></span>
+          <span class="crosshair-ring"></span>
+        </div>
+
+        <div id="statusMessage" class="status-message" role="status" aria-live="polite"></div>
+
+        <div class="control-bar" aria-label="Capture controls">
+          <button id="captureButton" class="capture-button" type="button">Capture</button>
+          <div id="analysisControls" class="analysis-controls is-hidden">
+            <button id="resetButton" class="secondary-button" type="button">Reset</button>
+            <button id="analyzeButton" class="primary-button compact" type="button">Analyze</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="resultModal" class="modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+      <div class="modal-panel">
+        <button id="closeModalButton" class="icon-button" type="button" aria-label="Close result">×</button>
+        <p class="eyebrow">Analysis result</p>
+        <h2 id="resultTitle">Detected pH</h2>
+        <div class="result-grid">
+          <div>
+            <span class="result-label">pH</span>
+            <strong id="phValue" class="ph-value">--</strong>
+          </div>
+          <div>
+            <span class="result-label">Average RGB</span>
+            <strong id="rgbValue" class="rgb-value">--</strong>
+          </div>
+          <div>
+            <span class="result-label">Colour</span>
+            <span id="colourPreview" class="colour-preview" aria-label="Average colour preview"></span>
+          </div>
+        </div>
+        <div class="ph-summary">
+          <strong id="phCategory" class="ph-category">--</strong>
+          <p id="phMeaning" class="ph-meaning">--</p>
+          <div>
+            <span class="result-label">Close examples</span>
+            <p id="phExamples" class="ph-examples">--</p>
+          </div>
+        </div>
+        <button id="backHomeButton" class="secondary-button modal-action" type="button">Back to Home</button>
+      </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
